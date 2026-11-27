@@ -1,0 +1,57 @@
+<configs>
+	<append xpath="/items">
+		<!-- A chest-slot shirt. No Excludes: the player's own body stays under it. -->
+		<item name="kitsuneTee">
+			<property name="Extends" value="armorPrimitiveMaster"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="CustomIcon" value="armorAthleticOutfit"/>
+			<property name="DescriptionKey" value="kitsuneTeeDesc"/>
+			<property name="DisplayType" value="armorPrimitiveOutfit"/>
+			<property name="ArmorGroup" value="groupPrimitive"/>
+			<property name="Tags" value="upperbody,chest,armor,armorChest,lightArmor,lightArmorDeg"/>
+			<property name="EquipSlot" value="Chest"/>
+			<property name="SoundPickup" value="outfit_cloth_grab"/>
+			<property name="SoundPlace" value="outfit_cloth_place"/>
+			<!-- Armor stats: the same as vanilla armorPrimitiveOutfit (it's cloth). Without an effect_group a chest
+			     item is a look only, like the DLC armorCasualOutfit: 0 armor, no durability. -->
+			<effect_group name="KitsuneTee">
+				<passive_effect name="ModSlots" operation="base_set" value="1,1,1,1,1,2" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="PhysicalDamageResist" operation="base_add" value="8,12.3" tier="1,6"/>
+				<passive_effect name="PhysicalDamageResist" operation="base_add" value="-.2,.2"/>
+				<passive_effect name="ElementalDamageResist" operation="base_add" value="8,12.3" tier="1,6" tags="heat,electrical"/>
+				<passive_effect name="ElementalDamageResist" operation="base_add" value="-.2,.2"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="250,500" tier="1,6"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="lightArmorDeg"/>
+			</effect_group>
+			<property class="SDCS">
+				<property name="Prefab" value="#@modfolder(KitsuneTee):Resources/KitsuneTee.unity3d?gear{sex}KitsuneTee"/>
+				<property name="TransformName" value="body"/>
+				<property name="Excludes" value=""/>
+			</property>
+		</item>
+		<!-- The tee with jeans. There is no legs slot: shirt and trousers are one Chest outfit, so this is its own
+		     item whose "body" part holds both pieces. -->
+		<item name="kitsuneTeeJeans">
+			<property name="Extends" value="kitsuneTee"/>
+			<property name="CustomIcon" value="armorAthleticOutfit"/>
+			<property name="DescriptionKey" value="kitsuneTeeJeansDesc"/>
+			<!-- Extends copies properties only, never effect groups, so the stats are repeated here. -->
+			<effect_group name="KitsuneTeeJeans">
+				<passive_effect name="ModSlots" operation="base_set" value="1,1,1,1,1,2" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="PhysicalDamageResist" operation="base_add" value="8,12.3" tier="1,6"/>
+				<passive_effect name="PhysicalDamageResist" operation="base_add" value="-.2,.2"/>
+				<passive_effect name="ElementalDamageResist" operation="base_add" value="8,12.3" tier="1,6" tags="heat,electrical"/>
+				<passive_effect name="ElementalDamageResist" operation="base_add" value="-.2,.2"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="250,500" tier="1,6"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="lightArmorDeg"/>
+			</effect_group>
+			<property class="SDCS">
+				<property name="Prefab" value="#@modfolder(KitsuneTee):Resources/KitsuneTee.unity3d?gear{sex}KitsuneTeeJeans"/>
+				<property name="TransformName" value="body"/>
+				<property name="Excludes" value=""/>
+			</property>
+		</item>
+	</append>
+</configs>
