@@ -39,7 +39,7 @@ public static class KitsuneTeeCosmeticMapping
             }
             if (Equipment.CosmeticMappingIDString.TryGetValue(id, out string taken))
             {
-                Log.Error($"[KitsuneTee] cosmetic id {id} is already used by '{taken}'; '{name}' is not a wardrobe look");
+                KLog.Error($"[KitsuneTee] cosmetic id {id} is already used by '{taken}'; '{name}' is not a wardrobe look");
                 continue;
             }
             Equipment.AddCosmeticMapping(id, name);
